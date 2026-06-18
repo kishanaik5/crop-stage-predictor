@@ -22,11 +22,19 @@ and shows the current stage with a labeled chart and a practical tip.
 
 ## What it does
 
-- Reads an NDVI time series (CSV: `date, ndvi`) — 3 sample seasons bundled.
-- Smooths it (Savitzky-Golay) and detects emergence → vegetative → peak →
-  senescence from per-day slope and NDVI level.
-- Maps the detected phase to a named sub-stage for Wheat / Maize / Rice.
-- Shows the current stage, a confidence badge, a shaded-band NDVI chart, and a tip.
+Two views:
+
+**Phenology engine (multi-year):** fuses multiple vegetation indices
+(NDVI/EVI/EVI2/NDMI) into a combined index, detects discrete growth cycles with
+`scipy.find_peaks`, classifies farm type (perennial/single/double) and season
+(rabi/kharif/zaid), and projects sowing→harvest **date windows** plus the current
+stage. Runs on a bundled 2021–2026 satellite sample, an uploaded multi-index CSV,
+or a live AgroMonitoring fetch (`AGRO_API_KEY`).
+
+**Quick NDVI check (single season):** reads a `date, ndvi` CSV (3 sample seasons
+bundled), Savitzky-Golay smoothing, detects emergence → vegetative → peak →
+senescence from per-day slope and NDVI level, maps to a Wheat/Maize/Rice
+sub-stage, and shows the current stage with a confidence badge and shaded chart.
 
 ## Architecture (pipeline)
 

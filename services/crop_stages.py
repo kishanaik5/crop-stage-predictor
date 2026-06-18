@@ -72,6 +72,24 @@ CROP_STAGES: Dict[str, StageMap] = {
 
 SUPPORTED_CROPS = list(CROP_STAGES.keys())
 
+# Stages emitted by the multi-year VegetationIntelligenceEngine (date-window based),
+# mapped to a friendly label + a generic, crop-agnostic tip.
+ENGINE_STAGE_INFO: Dict[str, Tuple[str, str]] = {
+    "fallow": ("Fallow / Pre-season", "Field is between crops — prepare soil and plan sowing for the upcoming window."),
+    "sowing": ("Sowing window", "Optimal time to sow — ensure good soil moisture and seed treatment."),
+    "emergence": ("Emergence", "Protect young seedlings; maintain even moisture and scout for early pests."),
+    "vegetative": ("Vegetative growth", "Peak nutrient demand — apply nitrogen and control weeds."),
+    "flowering": ("Flowering / Reproductive", "Most water-sensitive stage — avoid stress and protect against pests/disease."),
+    "grain_filling": ("Grain filling", "Maintain moisture through grain fill; monitor for late-season disease."),
+    "harvest_ready": ("Harvest ready", "Crop is maturing — plan harvest and reduce irrigation."),
+    "no_crop_detected": ("No clear crop cycle", "Not enough cyclic vegetation signal to identify a stage."),
+}
+
+
+def engine_stage_info(stage: str) -> Tuple[str, str]:
+    """Return ``(label, tip)`` for a VegetationIntelligenceEngine stage code."""
+    return ENGINE_STAGE_INFO.get(stage, (stage.replace("_", " ").title(), ""))
+
 
 def stage_for(crop: str, phase: str) -> Tuple[str, str]:
     """Return ``(stage_name, tip)`` for a crop + generic phase.
